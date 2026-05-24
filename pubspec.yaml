@@ -1,0 +1,25 @@
+name: json2freezed
+description: A command-line generator that creates Freezed Dart model classes from JSON samples.
+version: 0.1.0
+repository: https://github.com/ronellsalunke/json2freezed
+topics:
+  - cli
+  - codegen
+  - freezed
+  - json
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  args: ^2.7.0
+  dart_style: ^3.1.3
+  io: ^1.0.5
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.27.0
+
+executables:
+  json2freezed:
