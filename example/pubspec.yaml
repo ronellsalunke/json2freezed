@@ -1,0 +1,17 @@
+name: json2freezed_example
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+dev_dependencies:
+  build_runner: ^2.15.0
+  freezed: ^3.2.5
+  json2freezed:
+    path: ..
+  json_serializable: ^6.14.0
+  lints: ^6.0.0
