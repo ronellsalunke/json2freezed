@@ -1,29 +1,72 @@
 # json2freezed
 
-`json2freezed` is a Dart CLI for generating Dart `freezed` models from a class name and a JSON sample.
+`json2freezed` generates Dart `freezed` models from JSON samples.
+
+The preferred way to consume this package is through `build_runner`, so model
+files are regenerated as part of the normal Dart or Flutter build workflow. A
+CLI is also available for one-off generation.
 
 ## Install
 
+For a Dart project, add `json2freezed` and the build-time generators as dev
+dependencies:
+
 ```sh
-dart pub global activate json2freezed
+dart pub add dev:json2freezed dev:build_runner dev:freezed dev:json_serializable
 ```
 
-Generated files use `freezed_annotation` and `json_annotation`, and should be
-used in a project configured with `freezed`, `json_serializable`, and
-`build_runner`.
-
-For a Dart project that will compile the generated models:
+Generated model files import `freezed_annotation` and `json_annotation`. These
+are peer dependencies of the generated code, so make sure the consuming package
+installs them directly as regular dependencies:
 
 ```sh
 dart pub add freezed_annotation json_annotation
-dart pub add dev:build_runner dev:freezed dev:json_serializable
 ```
 
-For a Flutter project:
+For a Flutter project, use the same dependency split with `flutter pub`:
 
 ```sh
+flutter pub add dev:json2freezed dev:build_runner dev:freezed dev:json_serializable
 flutter pub add freezed_annotation json_annotation
-flutter pub add dev:build_runner dev:freezed dev:json_serializable
+```
+
+## Build Runner Usage
+
+By default, JSON files under `assets/` generate models under `lib/generated/`:
+
+```text
+assets/metro_data_model.json -> lib/generated/metro_data_model.dart
+```
+
+Run:
+
+```sh
+dart run build_runner build
+```
+
+Configure input and output directories in the consuming package's `build.yaml`:
+
+```yaml
+targets:
+  $default:
+    builders:
+      json2freezed:
+        generate_for:
+          - samples/**/*.json
+        options:
+          input_dir: samples
+          output_dir: lib/models
+```
+
+When overriding paths, keep `generate_for` aligned with `input_dir` so
+`build_runner` knows which JSON files should be primary inputs for the builder.
+
+## CLI Install
+
+Install the CLI globally if you want one-off generation outside `build_runner`:
+
+```sh
+dart pub global activate json2freezed
 ```
 
 ## Install For Local Development
@@ -97,5 +140,5 @@ Generated files are expected to include:
 Run the normal build step in the consuming Dart or Flutter project after generation:
 
 ```sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
