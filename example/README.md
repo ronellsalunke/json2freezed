@@ -1,31 +1,27 @@
-# Example
+# json2freezed example
 
-Given `response.json`:
+This example consumes `json2freezed` through `build_runner`, which is the
+preferred integration path.
 
-```json
-{
-  "id": 1,
-  "name": "Mumbai",
-  "lines": [
-    {
-      "name": "Blue Line",
-      "openedAt": "2014-06-08"
-    }
-  ]
-}
-```
-
-Generate a model into `lib/models`:
+Install dependencies:
 
 ```sh
-json2freezed MetroDataModel response.json lib/models
+dart pub get
 ```
 
-The command writes `lib/models/metro_data_model.dart` with a root
-`MetroDataModel` class and a nested `Lines` class.
-
-Then run code generation in the consuming project:
+Generate models:
 
 ```sh
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
+
+The sample JSON file at `assets/metro_data_model.json` generates:
+
+```text
+lib/models/metro_data_model.dart
+```
+
+`freezed_annotation` and `json_annotation` are regular dependencies because the
+generated Dart source imports them. `json2freezed`, `build_runner`, `freezed`,
+and `json_serializable` are dev dependencies because they only run during code
+generation.

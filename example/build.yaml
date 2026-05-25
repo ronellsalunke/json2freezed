@@ -1,0 +1,9 @@
+targets:
+  $default:
+    builders:
+      json2freezed:
+        generate_for:
+          - assets/*.json
+        options:
+          input_dir: assets
+          output_dir: lib/models
