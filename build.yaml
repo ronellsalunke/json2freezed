@@ -1,0 +1,18 @@
+builders:
+  json2freezed:
+    import: "package:json2freezed/builder.dart"
+    builder_factories: ["json2FreezedBuilder"]
+    build_extensions:
+      "^assets/{{}}.json": ["lib/generated/{{}}.dart"]
+    auto_apply: root_package
+    build_to: source
+    defaults:
+      generate_for:
+        - assets/*.json
+        - assets/**/*.json
+      options:
+        input_dir: assets
+        output_dir: lib/generated
+    runs_before:
+      - freezed
+      - json_serializable

@@ -1,0 +1,26 @@
+[
+  {
+    "city": "Mumbai",
+    "metroLines": [
+      {
+        "name": "Mumbai Metro One",
+        "whatsappNumber": "+919670008889",
+        "route": "Versova - Ghatkopar",
+        "line": "Blue Line (Line 1)",
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "city": "Pune",
+    "metroLines": [
+      {
+        "name": "Pune Metro",
+        "whatsappNumber": "+919420101990",
+        "route": "PCMC - Swargate",
+        "line": "Purple Line (Line 1)",
+        "color": "purple"
+      }
+    ]
+  }
+]
