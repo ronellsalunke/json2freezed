@@ -1,3 +1,10 @@
+## 0.2.0
+
+- Omit redundant `@JsonKey(name: ...)` annotations when JSON response fields
+  already use Dart lowerCamelCase names.
+- Preserve `@JsonKey(name: ...)` annotations for renamed and deduplicated
+  fields.
+
 ## 0.1.0
 
 - Initial release.
