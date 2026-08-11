@@ -38,19 +38,13 @@ void main() {
       generated.code,
       contains('abstract class MetroDataModel with _\$MetroDataModel'),
     );
-    expect(generated.code, contains("@JsonKey(name: 'city') String? city,"));
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'metroLines') List<MetroLines>? metroLines,"),
-    );
+    expect(generated.code, contains('String? city'));
+    expect(generated.code, contains('List<MetroLines>? metroLines'));
     expect(
       generated.code,
       contains('abstract class MetroLines with _\$MetroLines'),
     );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'whatsappNumber') String? whatsappNumber,"),
-    );
+    expect(generated.code, contains('String? whatsappNumber,'));
   });
 
   test('merges fields across array objects', () {
@@ -61,9 +55,9 @@ void main() {
 ]
 ''');
 
-    expect(generated.code, contains("@JsonKey(name: 'id') double? id,"));
-    expect(generated.code, contains("@JsonKey(name: 'name') String? name,"));
-    expect(generated.code, contains("@JsonKey(name: 'email') String? email,"));
+    expect(generated.code, contains('double? id'));
+    expect(generated.code, contains('String? name'));
+    expect(generated.code, contains('String? email'));
   });
 
   test('handles keywords, invalid identifiers, and date time strings', () {
@@ -81,10 +75,7 @@ void main() {
       generated.code,
       contains("@JsonKey(name: '1name') String? value1name,"),
     );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'createdAt') DateTime? createdAt,"),
-    );
+    expect(generated.code, contains('DateTime? createdAt,'));
   });
 
   test('escapes JSON keys in generated annotations', () {
@@ -133,15 +124,9 @@ void main() {
 }
 ''');
 
-    expect(generated.code, contains("@JsonKey(name: 'user') UserUser? user,"));
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'address') Address? address"),
-    );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'address') BillingAddress? address"),
-    );
+    expect(generated.code, contains('UserUser? user,'));
+    expect(generated.code, contains('Address? address'));
+    expect(generated.code, contains('BillingAddress? address'));
     expect(generated.code, contains('abstract class UserUser '));
     expect(generated.code, contains('abstract class Address '));
     expect(generated.code, contains('abstract class BillingAddress '));
@@ -155,14 +140,8 @@ void main() {
 }
 ''');
 
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'values') List<int?>? values,"),
-    );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'items') List<Items?>? items,"),
-    );
+    expect(generated.code, contains('List<int?>? values'));
+    expect(generated.code, contains('List<Items?>? items'));
   });
 
   test('avoids generated class names that shadow core Dart types', () {
@@ -174,18 +153,9 @@ void main() {
 }
 ''');
 
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'dateTime') DateTimeModel? dateTime,"),
-    );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'createdAt') DateTime? createdAt,"),
-    );
-    expect(
-      generated.code,
-      contains("@JsonKey(name: 'list') List<ListModel>? list,"),
-    );
+    expect(generated.code, contains('DateTimeModel? dateTime,'));
+    expect(generated.code, contains('DateTime? createdAt,'));
+    expect(generated.code, contains('List<ListModel>? list,'));
     expect(generated.code, contains('abstract class DateTimeModel '));
     expect(generated.code, contains('abstract class ListModel '));
   });
@@ -194,6 +164,40 @@ void main() {
     expect(
       () => generateFreezedModel('Thing', '"nope"'),
       throwsA(isA<Json2FreezedException>()),
+    );
+  });
+
+  test('omits JsonKey names for lowerCamelCase fields', () {
+    final generated = generateFreezedModel('Response', '''
+{
+  "statusMessage": "Ready",
+  "status_code": 200
+}
+''');
+
+    expect(generated.code, contains('String? statusMessage,'));
+    expect(generated.code, isNot(contains("@JsonKey(name: 'statusMessage')")));
+    expect(
+      generated.code,
+      contains("@JsonKey(name: 'status_code') int? statusCode,"),
+    );
+  });
+
+  test('keeps JsonKey names when emitted field names are deduplicated', () {
+    final generated = generateFreezedModel('Response', '''
+{
+  "status-message": "first",
+  "statusMessage": "second"
+}
+''');
+
+    expect(
+      generated.code,
+      contains("@JsonKey(name: 'status-message') String? statusMessage,"),
+    );
+    expect(
+      generated.code,
+      contains("@JsonKey(name: 'statusMessage') String? statusMessage2,"),
     );
   });
 }

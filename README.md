@@ -134,7 +134,8 @@ Generated files are expected to include:
 
 - `freezed_annotation` import
 - `.freezed.dart` and `.g.dart` `part` declarations
-- nullable constructor fields with `@JsonKey(name: ...)`
+- nullable constructor fields, with `@JsonKey(name: ...)` only when a JSON key
+  differs from its generated lowerCamelCase Dart field name
 - nested `@freezed` classes for nested objects and arrays of objects
 
 Run the normal build step in the consuming Dart or Flutter project after generation:

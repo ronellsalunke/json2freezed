@@ -33,10 +33,11 @@ String _renderClass(FreezedClass classDef) {
   final usedNames = <String>{};
   for (final field in classDef.fields) {
     final dartName = _dedupeName(field.dartName, usedNames);
-    buffer.writeln(
-      "    @JsonKey(name: '${_escapeDartSingleQuotedString(field.jsonKey)}') "
-      '${field.type.code}? $dartName,',
-    );
+    final jsonKeyAnnotation =
+        field.jsonKey == dartName
+            ? ''
+            : "@JsonKey(name: '${_escapeDartSingleQuotedString(field.jsonKey)}') ";
+    buffer.writeln('    $jsonKeyAnnotation${field.type.code}? $dartName,');
   }
 
   buffer

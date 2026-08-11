@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MetroDataModel {
 
-@JsonKey(name: 'city') String? get city;@JsonKey(name: 'metroLines') List<MetroLines>? get metroLines;
+ String? get city; List<MetroLines>? get metroLines;
 /// Create a copy of MetroDataModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $MetroDataModelCopyWith<$Res>  {
   factory $MetroDataModelCopyWith(MetroDataModel value, $Res Function(MetroDataModel) _then) = _$MetroDataModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'city') String? city,@JsonKey(name: 'metroLines') List<MetroLines>? metroLines
+ String? city, List<MetroLines>? metroLines
 });
 
 
@@ -154,7 +154,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'city')  String? city, @JsonKey(name: 'metroLines')  List<MetroLines>? metroLines)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? city,  List<MetroLines>? metroLines)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MetroDataModel() when $default != null:
 return $default(_that.city,_that.metroLines);case _:
@@ -175,7 +175,7 @@ return $default(_that.city,_that.metroLines);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'city')  String? city, @JsonKey(name: 'metroLines')  List<MetroLines>? metroLines)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? city,  List<MetroLines>? metroLines)  $default,) {final _that = this;
 switch (_that) {
 case _MetroDataModel():
 return $default(_that.city,_that.metroLines);case _:
@@ -195,7 +195,7 @@ return $default(_that.city,_that.metroLines);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'city')  String? city, @JsonKey(name: 'metroLines')  List<MetroLines>? metroLines)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? city,  List<MetroLines>? metroLines)?  $default,) {final _that = this;
 switch (_that) {
 case _MetroDataModel() when $default != null:
 return $default(_that.city,_that.metroLines);case _:
@@ -210,12 +210,12 @@ return $default(_that.city,_that.metroLines);case _:
 @JsonSerializable()
 
 class _MetroDataModel implements MetroDataModel {
-  const _MetroDataModel({@JsonKey(name: 'city') this.city, @JsonKey(name: 'metroLines') final  List<MetroLines>? metroLines}): _metroLines = metroLines;
+  const _MetroDataModel({this.city, final  List<MetroLines>? metroLines}): _metroLines = metroLines;
   factory _MetroDataModel.fromJson(Map<String, dynamic> json) => _$MetroDataModelFromJson(json);
 
-@override@JsonKey(name: 'city') final  String? city;
+@override final  String? city;
  final  List<MetroLines>? _metroLines;
-@override@JsonKey(name: 'metroLines') List<MetroLines>? get metroLines {
+@override List<MetroLines>? get metroLines {
   final value = _metroLines;
   if (value == null) return null;
   if (_metroLines is EqualUnmodifiableListView) return _metroLines;
@@ -257,7 +257,7 @@ abstract mixin class _$MetroDataModelCopyWith<$Res> implements $MetroDataModelCo
   factory _$MetroDataModelCopyWith(_MetroDataModel value, $Res Function(_MetroDataModel) _then) = __$MetroDataModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'city') String? city,@JsonKey(name: 'metroLines') List<MetroLines>? metroLines
+ String? city, List<MetroLines>? metroLines
 });
 
 
@@ -289,7 +289,7 @@ as List<MetroLines>?,
 /// @nodoc
 mixin _$MetroLines {
 
-@JsonKey(name: 'name') String? get name;@JsonKey(name: 'whatsappNumber') String? get whatsappNumber;@JsonKey(name: 'route') String? get route;@JsonKey(name: 'line') String? get line;@JsonKey(name: 'color') String? get color;
+ String? get name; String? get whatsappNumber; String? get route; String? get line; String? get color;
 /// Create a copy of MetroLines
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -322,7 +322,7 @@ abstract mixin class $MetroLinesCopyWith<$Res>  {
   factory $MetroLinesCopyWith(MetroLines value, $Res Function(MetroLines) _then) = _$MetroLinesCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'name') String? name,@JsonKey(name: 'whatsappNumber') String? whatsappNumber,@JsonKey(name: 'route') String? route,@JsonKey(name: 'line') String? line,@JsonKey(name: 'color') String? color
+ String? name, String? whatsappNumber, String? route, String? line, String? color
 });
 
 
@@ -431,7 +431,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'whatsappNumber')  String? whatsappNumber, @JsonKey(name: 'route')  String? route, @JsonKey(name: 'line')  String? line, @JsonKey(name: 'color')  String? color)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  String? whatsappNumber,  String? route,  String? line,  String? color)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MetroLines() when $default != null:
 return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.color);case _:
@@ -452,7 +452,7 @@ return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.col
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'whatsappNumber')  String? whatsappNumber, @JsonKey(name: 'route')  String? route, @JsonKey(name: 'line')  String? line, @JsonKey(name: 'color')  String? color)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  String? whatsappNumber,  String? route,  String? line,  String? color)  $default,) {final _that = this;
 switch (_that) {
 case _MetroLines():
 return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.color);case _:
@@ -472,7 +472,7 @@ return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.col
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'name')  String? name, @JsonKey(name: 'whatsappNumber')  String? whatsappNumber, @JsonKey(name: 'route')  String? route, @JsonKey(name: 'line')  String? line, @JsonKey(name: 'color')  String? color)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  String? whatsappNumber,  String? route,  String? line,  String? color)?  $default,) {final _that = this;
 switch (_that) {
 case _MetroLines() when $default != null:
 return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.color);case _:
@@ -487,14 +487,14 @@ return $default(_that.name,_that.whatsappNumber,_that.route,_that.line,_that.col
 @JsonSerializable()
 
 class _MetroLines implements MetroLines {
-  const _MetroLines({@JsonKey(name: 'name') this.name, @JsonKey(name: 'whatsappNumber') this.whatsappNumber, @JsonKey(name: 'route') this.route, @JsonKey(name: 'line') this.line, @JsonKey(name: 'color') this.color});
+  const _MetroLines({this.name, this.whatsappNumber, this.route, this.line, this.color});
   factory _MetroLines.fromJson(Map<String, dynamic> json) => _$MetroLinesFromJson(json);
 
-@override@JsonKey(name: 'name') final  String? name;
-@override@JsonKey(name: 'whatsappNumber') final  String? whatsappNumber;
-@override@JsonKey(name: 'route') final  String? route;
-@override@JsonKey(name: 'line') final  String? line;
-@override@JsonKey(name: 'color') final  String? color;
+@override final  String? name;
+@override final  String? whatsappNumber;
+@override final  String? route;
+@override final  String? line;
+@override final  String? color;
 
 /// Create a copy of MetroLines
 /// with the given fields replaced by the non-null parameter values.
@@ -529,7 +529,7 @@ abstract mixin class _$MetroLinesCopyWith<$Res> implements $MetroLinesCopyWith<$
   factory _$MetroLinesCopyWith(_MetroLines value, $Res Function(_MetroLines) _then) = __$MetroLinesCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'name') String? name,@JsonKey(name: 'whatsappNumber') String? whatsappNumber,@JsonKey(name: 'route') String? route,@JsonKey(name: 'line') String? line,@JsonKey(name: 'color') String? color
+ String? name, String? whatsappNumber, String? route, String? line, String? color
 });
 
 
